@@ -1,0 +1,988 @@
+```html
+<!DOCTYPE html>
+<html lang="th" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>บริษัท นิวัฒน์ 360 printing | ครบเครื่อง เรื่องงานพิมพ์</title>
+    
+    <!-- Google Fonts: Prompt for Thai language -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Prompt', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: '#0AA9A7',
+                        primaryHover: '#088D8B',
+                        dark: '#333333',
+                        lightGrey: '#F5F7FA',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Styles */
+        body { font-family: 'Prompt', sans-serif; color: #333; }
+        .hero-bg {
+            background: linear-gradient(135deg, #f0fdfc 0%, #e0f2fe 100%);
+        }
+        .portfolio-item { transition: all 0.4s ease; }
+        .portfolio-item:hover .overlay { opacity: 1; }
+        .portfolio-item:hover img { transform: scale(1.05); }
+        .hide { display: none !important; }
+        
+        /* Floating Button Animation */
+        @keyframes bounce-subtle {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        .animate-bounce-subtle { animation: bounce-subtle 2s infinite; }
+
+        /* Custom File Input */
+        input[type="file"]::file-selector-button {
+            border: none;
+            background: #0AA9A7;
+            padding: 10px 20px;
+            border-radius: 8px;
+            color: #fff;
+            cursor: pointer;
+            transition: background .2s ease-in-out;
+            font-family: 'Prompt', sans-serif;
+        }
+        input[type="file"]::file-selector-button:hover {
+            background: #088D8B;
+        }
+    </style>
+</head>
+<body class="bg-white antialiased">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full bg-white/95 backdrop-blur-sm shadow-sm z-40 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center gap-3 cursor-pointer" onclick="window.scrollTo(0,0)">
+                    <img src="https://res.cloudinary.com/dvnx8bnex/image/upload/v1777053972/logo_li8une.jpg" alt="นิวัฒน์ 360 Logo" class="w-12 h-12 rounded-lg object-cover shadow-sm">
+                    <div>
+                        <h1 class="font-bold text-xl text-dark leading-tight">นิวัฒน์ <span class="text-primary">360</span></h1>
+                        <p class="text-[10px] text-gray-500 font-medium">printing | ครบเครื่อง เรื่องงานพิมพ์</p>
+                    </div>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-6 lg:space-x-8 items-center">
+                    <a href="#home" class="text-gray-600 hover:text-primary font-medium transition-colors">หน้าแรก</a>
+                    <a href="#portfolio" class="text-gray-600 hover:text-primary font-medium transition-colors">ผลงาน</a>
+                    <a href="#services" class="text-gray-600 hover:text-primary font-medium transition-colors">บริการ</a>
+                    <a href="#ai-tools" class="text-primary font-medium transition-colors flex items-center gap-1">✨ ผู้ช่วย AI</a>
+                    <a href="#how-to-order" class="text-gray-600 hover:text-primary font-medium transition-colors">สั่งซื้อ</a>
+                    <a href="#contact" class="text-gray-600 hover:text-primary font-medium transition-colors">ติดต่อเรา</a>
+                    <a href="https://line.me/ti/p/~@niwat360" target="_blank" class="bg-[#00B900] text-white px-5 py-2 rounded-full font-medium hover:bg-[#009900] transition-colors flex items-center gap-2 text-sm lg:text-base">
+                        <i class="fab fa-line text-lg"></i> สั่งงานผ่าน LINE
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-gray-600 hover:text-primary focus:outline-none text-2xl">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t">
+            <div class="px-4 pt-2 pb-6 space-y-2">
+                <a href="#home" class="block px-3 py-2 text-base font-medium text-gray-700 hover:text-primary hover:bg-gray-50 rounded-md">หน้าแรก</a>
+                <a href="#portfolio" class="block px-3 py-2 text-base font-medium text-gray-700 hover:text-primary hover:bg-gray-50 rounded-md">ผลงานของเรา</a>
+                <a href="#services" class="block px-3 py-2 text-base font-medium text-gray-700 hover:text-primary hover:bg-gray-50 rounded-md">บริการ</a>
+                <a href="#ai-tools" class="block px-3 py-2 text-base font-medium text-primary hover:bg-teal-50 rounded-md">✨ ผู้ช่วย AI</a>
+                <a href="#how-to-order" class="block px-3 py-2 text-base font-medium text-gray-700 hover:text-primary hover:bg-gray-50 rounded-md">วิธีสั่งซื้อ</a>
+                <a href="#contact" class="block px-3 py-2 text-base font-medium text-gray-700 hover:text-primary hover:bg-gray-50 rounded-md">ติดต่อเรา</a>
+                <a href="https://line.me/ti/p/~@niwat360" target="_blank" class="block px-3 py-2 text-base font-medium text-white bg-[#00B900] text-center rounded-md mt-4">
+                    <i class="fab fa-line"></i> สั่งงานผ่าน LINE
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="pt-28 pb-16 md:pt-40 md:pb-24 hero-bg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col-reverse md:flex-row items-center gap-12">
+                <!-- Text Content -->
+                <div class="w-full md:w-1/2 text-center md:text-left">
+                    <div class="inline-block bg-white text-primary px-4 py-1.5 rounded-full text-sm font-semibold mb-6 shadow-sm border border-teal-100">
+                        <i class="fas fa-bolt text-yellow-400 mr-1"></i> บริการด่วน รอรับได้เลย
+                    </div>
+                    <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold text-dark leading-tight mb-6">
+                        ครบเครื่อง เรื่องงานพิมพ์ <br/>
+                        <span class="text-primary text-3xl md:text-4xl lg:text-5xl">ป้าย สติ๊กเกอร์ ฉลากสินค้า จบในที่เดียว</span>
+                    </h1>
+                    <p class="text-lg text-gray-600 mb-8 font-medium">
+                        งานด่วนเริ่มเช้า รับเย็นได้ | ไม่มีขั้นต่ำ | ออกแบบฟรี <br class="hidden md:block" />
+                        พร้อมบริการลูกค้าทุกกลุ่ม ตั้งแต่นักศึกษา พ่อค้าแม่ค้าออนไลน์ ไปจนถึงธุรกิจส่งออกผลไม้
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
+                        <a href="https://line.me/ti/p/~@niwat360" target="_blank" class="bg-[#00B900] text-white px-8 py-3.5 rounded-lg font-semibold hover:bg-[#009900] transition-colors shadow-lg shadow-green-200 flex items-center justify-center gap-2 text-lg">
+                            <i class="fab fa-line text-2xl"></i> สั่งงานผ่าน LINE
+                        </a>
+                        <a href="#upload-quote" class="bg-white text-primary border-2 border-primary px-8 py-3.5 rounded-lg font-semibold hover:bg-gray-50 transition-colors flex items-center justify-center gap-2 text-lg">
+                            <i class="fas fa-cloud-upload-alt"></i> อัปโหลดไฟล์เพื่อขอราคา
+                        </a>
+                    </div>
+                </div>
+                <!-- Hero Image -->
+                <div class="w-full md:w-1/2">
+                    <div class="relative">
+                        <div class="absolute inset-0 bg-primary rounded-2xl transform translate-x-4 translate-y-4 opacity-20"></div>
+                        <img src="https://res.cloudinary.com/dvnx8bnex/image/upload/v1777057315/IMG_9748_yzyoat.jpg" alt="บริการงานพิมพ์ครบวงจร นิวัฒน์ 360" class="rounded-2xl shadow-xl relative z-10 object-cover h-[400px] w-full">
+                        
+                        <!-- Floating badges -->
+                        <div class="absolute -left-6 bottom-10 bg-white p-4 rounded-xl shadow-lg z-20 flex items-center gap-3 animate-bounce-subtle">
+                            <div class="w-10 h-10 bg-green-100 rounded-full flex items-center justify-center text-green-600">
+                                <i class="fas fa-check"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs text-gray-500">การันตี</p>
+                                <p class="font-bold text-sm text-dark">คุณภาพสีคมชัด</p>
+                            </div>
+                        </div>
+                        <div class="absolute -right-6 top-10 bg-white p-4 rounded-xl shadow-lg z-20 flex items-center gap-3 animate-bounce-subtle" style="animation-delay: 1s;">
+                            <div class="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center text-blue-600">
+                                <i class="fas fa-box-open"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs text-gray-500">รับผลิต</p>
+                                <p class="font-bold text-sm text-dark">ไม่มีขั้นต่ำ</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features / USPs Section -->
+    <section class="py-12 bg-white relative z-20 -mt-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6 bg-white rounded-2xl shadow-xl p-8 border border-gray-100">
+                <div class="text-center flex flex-col items-center">
+                    <div class="w-14 h-14 bg-teal-50 rounded-full flex items-center justify-center text-primary text-2xl mb-3">
+                        <i class="fas fa-stopwatch"></i>
+                    </div>
+                    <h3 class="font-bold text-gray-800">งานด่วน รอรับได้</h3>
+                    <p class="text-sm text-gray-500 mt-1">เริ่มเช้า รับเย็นได้เลย</p>
+                </div>
+                <div class="text-center flex flex-col items-center">
+                    <div class="w-14 h-14 bg-teal-50 rounded-full flex items-center justify-center text-primary text-2xl mb-3">
+                        <i class="fas fa-pen-nib"></i>
+                    </div>
+                    <h3 class="font-bold text-gray-800">บริการออกแบบฟรี</h3>
+                    <p class="text-sm text-gray-500 mt-1">ทีมกราฟิกมืออาชีพดูแล</p>
+                </div>
+                <div class="text-center flex flex-col items-center">
+                    <div class="w-14 h-14 bg-teal-50 rounded-full flex items-center justify-center text-primary text-2xl mb-3">
+                        <i class="fas fa-layer-group"></i>
+                    </div>
+                    <h3 class="font-bold text-gray-800">ไม่มีขั้นต่ำ</h3>
+                    <p class="text-sm text-gray-500 mt-1">ชิ้นเดียวก็ยินดีให้บริการ</p>
+                </div>
+                <div class="text-center flex flex-col items-center">
+                    <div class="w-14 h-14 bg-teal-50 rounded-full flex items-center justify-center text-primary text-2xl mb-3">
+                        <i class="fas fa-award"></i>
+                    </div>
+                    <h3 class="font-bold text-gray-800">คุณภาพคมชัด</h3>
+                    <p class="text-sm text-gray-500 mt-1">เครื่องพิมพ์และวัสดุเกรดพรีเมียม</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section id="portfolio" class="py-20 bg-lightGrey">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <h2 class="text-primary font-semibold tracking-wide uppercase text-sm mb-2">Portfolio</h2>
+                <h3 class="text-3xl md:text-4xl font-bold text-dark mb-4">ผลงานของเรา</h3>
+                <p class="text-gray-600">ตัวอย่างงานจริงจากลูกค้าที่ไว้วางใจ นิวัฒน์ 360 printing การันตีความสวยงามและคุณภาพระดับมืออาชีพ</p>
+            </div>
+
+            <!-- Filter Buttons -->
+            <div class="flex flex-wrap justify-center gap-3 mb-10">
+                <button class="filter-btn active px-6 py-2 rounded-full font-medium text-sm transition-colors bg-primary text-white" data-filter="all">ทั้งหมด</button>
+                <button class="filter-btn px-6 py-2 rounded-full font-medium text-sm transition-colors bg-white text-gray-600 hover:bg-gray-100 border border-gray-200" data-filter="labels">ฉลากสินค้า / ทุเรียน</button>
+                <button class="filter-btn px-6 py-2 rounded-full font-medium text-sm transition-colors bg-white text-gray-600 hover:bg-gray-100 border border-gray-200" data-filter="stickers">สติ๊กเกอร์</button>
+                <button class="filter-btn px-6 py-2 rounded-full font-medium text-sm transition-colors bg-white text-gray-600 hover:bg-gray-100 border border-gray-200" data-filter="signs">ป้ายร้าน / ไวนิล</button>
+                <button class="filter-btn px-6 py-2 rounded-full font-medium text-sm transition-colors bg-white text-gray-600 hover:bg-gray-100 border border-gray-200" data-filter="cards">นามบัตร / การ์ด</button>
+                <button class="filter-btn px-6 py-2 rounded-full font-medium text-sm transition-colors bg-white text-gray-600 hover:bg-gray-100 border border-gray-200" data-filter="menus">เมนูอาหาร</button>
+            </div>
+
+            <!-- Portfolio Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6" id="portfolio-grid">
+                
+                <!-- Durian Labels (Category: labels) -->
+                <div class="portfolio-item relative overflow-hidden rounded-xl bg-white shadow-sm group" data-category="labels">
+                    <div class="aspect-w-4 aspect-h-3 h-56 overflow-hidden bg-gray-200">
+                        <img src="https://res.cloudinary.com/dvnx8bnex/image/upload/v1777054217/durian-label1.jpg_yxghce.jpg" alt="ฉลากกล่องทุเรียน 1" class="w-full h-full object-cover transition-transform duration-500">
+                    </div>
+                    <div class="overlay absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent opacity-0 transition-opacity duration-300 flex flex-col justify-end p-5">
+                        <span class="inline-block bg-primary text-white text-xs px-2 py-1 rounded mb-2 w-max">ฉลากสินค้า</span>
+                        <h4 class="text-white font-bold">ฉลากกล่องทุเรียนส่งออก</h4>
+                    </div>
+                </div>
+                <div class="portfolio-item relative overflow-hidden rounded-xl bg-white shadow-sm group" data-category="labels">
+                    <div class="aspect-w-4 aspect-h-3 h-56 overflow-hidden bg-gray-200">
+                        <img src="https://res.cloudinary.com/dvnx8bnex/image/upload/v1777054216/durian-label2.jpg_f7nk3k.jpg" alt="ฉลากกล่องทุเรียน 2" class="w-full h-full object-cover transition-transform duration-500">
+                    </div>
+                    <div class="overlay absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent opacity-0 transition-opacity duration-300 flex flex-col justify-end p-5">
+                        <span class="inline-block bg-primary text-white text-xs px-2 py-1 rounded mb-2 w-max">ฉลากสินค้า</span>
+                        <h4 class="text-white font-bold">สติ๊กเกอร์แบรนด์ทุเรียน</h4>
+                    </div>
+                </div>
+                <div class="portfolio-item relative overflow-hidden rounded-xl bg-white shadow-sm group" data-category="labels">
+                    <div class="aspect-w-4 aspect-h-3 h-56 overflow-hidden bg-gray-200">
+                        <img src="https://res.cloudinary.com/dvnx8bnex/image/upload/v1777054217/durian-label3.jpg_o2w4iz.jpg" alt="ฉลากกล่องทุเรียน 3" class="w-full h-full object-cover transition-transform duration-500">
+                    </div>
+                    <div class="overlay absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent opacity-0 transition-opacity duration-300 flex flex-col justify-end p-5">
+                        <span class="inline-block bg-primary text-white text-xs px-2 py-1 rounded mb-2 w-max">ฉลากสินค้า</span>
+                        <h4 class="text-white font-bold">ฉลากแปะกล่องทุเรียน</h4>
+                    </div>
+                </div>
+
+                <!-- Stickers (Category: stickers) -->
+                <div class="portfolio-item relative overflow-hidden rounded-xl bg-white shadow-sm group" data-category="stickers">
+                    <div class="aspect-w-4 aspect-h-3 h-56 overflow-hidden bg-gray-200">
+                        <img src="https://res.cloudinary.com/dvnx8bnex/image/upload/v1777053971/sticker-label3_v4vfve.jpg" alt="สติ๊กเกอร์ 1" class="w-full h-full object-cover transition-transform duration-500">
+                    </div>
+                    <div class="overlay absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent opacity-0 transition-opacity duration-300 flex flex-col justify-end p-5">
+                        <span class="inline-block bg-primary text-white text-xs px-2 py-1 rounded mb-2 w-max">สติ๊กเกอร์</span>
+                        <h4 class="text-white font-bold">สติ๊กเกอร์ไดคัทพร้อมใช้</h4>
+                    </div>
+                </div>
+                <div class="portfolio-item relative overflow-hidden rounded-xl bg-white shadow-sm group" data-category="stickers">
+                    <div class="aspect-w-4 aspect-h-3 h-56 overflow-hidden bg-gray-200">
+                        <img src="https://res.cloudinary.com/dvnx8bnex/image/upload/v1777053971/sticker-label2_hyywjv.jpg" alt="สติ๊กเกอร์ 2" class="w-full h-full object-cover transition-transform duration-500">
+                    </div>
+                    <div class="overlay absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent opacity-0 transition-opacity duration-300 flex flex-col justify-end p-5">
+                        <span class="inline-block bg-primary text-white text-xs px-2 py-1 rounded mb-2 w-max">สติ๊กเกอร์</span>
+                        <h4 class="text-white font-bold">สติ๊กเกอร์โลโก้ร้าน</h4>
+                    </div>
+                </div>
+                <div class="portfolio-item relative overflow-hidden rounded-xl bg-white shadow-sm group" data-category="stickers">
+                    <div class="aspect-w-4 aspect-h-3 h-56 overflow-hidden bg-gray-200">
+                        <img src="https://res.cloudinary.com/dvnx8bnex/image/upload/v1777053972/sticker-label1_xboy8z.jpg" alt="สติ๊กเกอร์ 3" class="w-full h-full object-cover transition-transform duration-500">
+                    </div>
+                    <div class="overlay absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent opacity-0 transition-opacity duration-300 flex flex-col justify-end p-5">
+                        <span class="inline-block bg-primary text-white text-xs px-2 py-1 rounded mb-2 w-max">สติ๊กเกอร์</span>
+                        <h4 class="text-white font-bold">สติ๊กเกอร์แบรนด์สินค้า</h4>
+                    </div>
+                </div>
+                <div class="portfolio-item relative overflow-hidden rounded-xl bg-white shadow-sm group" data-category="stickers">
+                    <div class="aspect-w-4 aspect-h-3 h-56 overflow-hidden bg-gray-200">
+                        <img src="https://res.cloudinary.com/dvnx8bnex/image/upload/v1777056248/sticker-label4_mhovhv.jpg" alt="สติ๊กเกอร์ 4" class="w-full h-full object-cover transition-transform duration-500">
+                    </div>
+                    <div class="overlay absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent opacity-0 transition-opacity duration-300 flex flex-col justify-end p-5">
+                        <span class="inline-block bg-primary text-white text-xs px-2 py-1 rounded mb-2 w-max">สติ๊กเกอร์</span>
+                        <h4 class="text-white font-bold">สติ๊กเกอร์ PVC ไดคัท</h4>
+                    </div>
+                </div>
+                <div class="portfolio-item relative overflow-hidden rounded-xl bg-white shadow-sm group" data-category="stickers">
+                    <div class="aspect-w-4 aspect-h-3 h-56 overflow-hidden bg-gray-200">
+                        <img src="https://res.cloudinary.com/dvnx8bnex/image/upload/v1777056247/sticker-label5_adzmgo.jpg" alt="สติ๊กเกอร์ 5" class="w-full h-full object-cover transition-transform duration-500">
+                    </div>
+                    <div class="overlay absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent opacity-0 transition-opacity duration-300 flex flex-col justify-end p-5">
+                        <span class="inline-block bg-primary text-white text-xs px-2 py-1 rounded mb-2 w-max">สติ๊กเกอร์</span>
+                        <h4 class="text-white font-bold">สติ๊กเกอร์ฉลากสินค้า</h4>
+                    </div>
+                </div>
+                <div class="portfolio-item relative overflow-hidden rounded-xl bg-white shadow-sm group" data-category="stickers">
+                    <div class="aspect-w-4 aspect-h-3 h-56 overflow-hidden bg-gray-200">
+                        <img src="https://res.cloudinary.com/dvnx8bnex/image/upload/v1777056248/IMG_9728_dxkzcz.jpg" alt="สติ๊กเกอร์ 6" class="w-full h-full object-cover transition-transform duration-500">
+                    </div>
+                    <div class="overlay absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent opacity-0 transition-opacity duration-300 flex flex-col justify-end p-5">
+                        <span class="inline-block bg-primary text-white text-xs px-2 py-1 rounded mb-2 w-max">สติ๊กเกอร์</span>
+                        <h4 class="text-white font-bold">งานสติ๊กเกอร์สั่งทำพิเศษ</h4>
+                    </div>
+                </div>
+
+                <!-- Vinyls (Category: signs) -->
+                <div class="portfolio-item relative overflow-hidden rounded-xl bg-white shadow-sm group" data-category="signs">
+                    <div class="aspect-w-4 aspect-h-3 h-56 overflow-hidden bg-gray-200">
+                        <img src="https://res.cloudinary.com/dvnx8bnex/image/upload/v1777056606/vinyls1_rqt8xy.jpg" alt="ป้ายไวนิล 1" class="w-full h-full object-cover transition-transform duration-500">
+                    </div>
+                    <div class="overlay absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent opacity-0 transition-opacity duration-300 flex flex-col justify-end p-5">
+                        <span class="inline-block bg-primary text-white text-xs px-2 py-1 rounded mb-2 w-max">ป้ายร้าน / ไวนิล</span>
+                        <h4 class="text-white font-bold">ป้ายไวนิลหน้าร้าน</h4>
+                    </div>
+                </div>
+                <div class="portfolio-item relative overflow-hidden rounded-xl bg-white shadow-sm group" data-category="signs">
+                    <div class="aspect-w-4 aspect-h-3 h-56 overflow-hidden bg-gray-200">
+                        <img src="https://res.cloudinary.com/dvnx8bnex/image/upload/v1777056608/vinyls2_gz8ozk.jpg" alt="ป้ายไวนิล 2" class="w-full h-full object-cover transition-transform duration-500">
+                    </div>
+                    <div class="overlay absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent opacity-0 transition-opacity duration-300 flex flex-col justify-end p-5">
+                        <span class="inline-block bg-primary text-white text-xs px-2 py-1 rounded mb-2 w-max">ป้ายร้าน / ไวนิล</span>
+                        <h4 class="text-white font-bold">ป้ายไวนิลทนแดดทนฝน</h4>
+                    </div>
+                </div>
+                <div class="portfolio-item relative overflow-hidden rounded-xl bg-white shadow-sm group" data-category="signs">
+                    <div class="aspect-w-4 aspect-h-3 h-56 overflow-hidden bg-gray-200">
+                        <img src="https://res.cloudinary.com/dvnx8bnex/image/upload/v1777056628/vinyls3_doitn9.jpg" alt="ป้ายไวนิล 3" class="w-full h-full object-cover transition-transform duration-500">
+                    </div>
+                    <div class="overlay absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent opacity-0 transition-opacity duration-300 flex flex-col justify-end p-5">
+                        <span class="inline-block bg-primary text-white text-xs px-2 py-1 rounded mb-2 w-max">ป้ายร้าน / ไวนิล</span>
+                        <h4 class="text-white font-bold">ป้ายโฆษณาไวนิล</h4>
+                    </div>
+                </div>
+
+                <!-- Cards (Category: cards) -->
+                <div class="portfolio-item relative overflow-hidden rounded-xl bg-white shadow-sm group" data-category="cards">
+                    <div class="aspect-w-4 aspect-h-3 h-56 overflow-hidden bg-gray-200">
+                        <img src="https://res.cloudinary.com/dvnx8bnex/image/upload/v1777056622/card1_exvsds.jpg" alt="นามบัตร 1" class="w-full h-full object-cover transition-transform duration-500">
+                    </div>
+                    <div class="overlay absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent opacity-0 transition-opacity duration-300 flex flex-col justify-end p-5">
+                        <span class="inline-block bg-primary text-white text-xs px-2 py-1 rounded mb-2 w-max">นามบัตร / การ์ด</span>
+                        <h4 class="text-white font-bold">นามบัตรบริษัท</h4>
+                    </div>
+                </div>
+                <div class="portfolio-item relative overflow-hidden rounded-xl bg-white shadow-sm group" data-category="cards">
+                    <div class="aspect-w-4 aspect-h-3 h-56 overflow-hidden bg-gray-200">
+                        <img src="https://res.cloudinary.com/dvnx8bnex/image/upload/v1777056625/card2_h09yfz.jpg" alt="นามบัตร 2" class="w-full h-full object-cover transition-transform duration-500">
+                    </div>
+                    <div class="overlay absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent opacity-0 transition-opacity duration-300 flex flex-col justify-end p-5">
+                        <span class="inline-block bg-primary text-white text-xs px-2 py-1 rounded mb-2 w-max">นามบัตร / การ์ด</span>
+                        <h4 class="text-white font-bold">การ์ดขอบคุณ (Thank you card)</h4>
+                    </div>
+                </div>
+                <div class="portfolio-item relative overflow-hidden rounded-xl bg-white shadow-sm group" data-category="cards">
+                    <div class="aspect-w-4 aspect-h-3 h-56 overflow-hidden bg-gray-200">
+                        <img src="https://res.cloudinary.com/dvnx8bnex/image/upload/v1777056633/card3_lh1roi.jpg" alt="นามบัตร 3" class="w-full h-full object-cover transition-transform duration-500">
+                    </div>
+                    <div class="overlay absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent opacity-0 transition-opacity duration-300 flex flex-col justify-end p-5">
+                        <span class="inline-block bg-primary text-white text-xs px-2 py-1 rounded mb-2 w-max">นามบัตร / การ์ด</span>
+                        <h4 class="text-white font-bold">บัตรสะสมแต้ม</h4>
+                    </div>
+                </div>
+
+                <!-- Menu (Category: menus) -->
+                <div class="portfolio-item relative overflow-hidden rounded-xl bg-white shadow-sm group" data-category="menus">
+                    <div class="aspect-w-4 aspect-h-3 h-56 overflow-hidden bg-gray-200">
+                        <img src="https://res.cloudinary.com/dvnx8bnex/image/upload/v1777056631/menu1_ouizpl.jpg" alt="เมนูอาหาร" class="w-full h-full object-cover transition-transform duration-500">
+                    </div>
+                    <div class="overlay absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent opacity-0 transition-opacity duration-300 flex flex-col justify-end p-5">
+                        <span class="inline-block bg-primary text-white text-xs px-2 py-1 rounded mb-2 w-max">เมนูอาหาร</span>
+                        <h4 class="text-white font-bold">เมนูอาหารเคลือบกันน้ำ</h4>
+                    </div>
+                </div>
+
+            </div>
+            
+            <div class="text-center mt-12">
+                <a href="https://line.me/ti/p/~@niwat360" target="_blank" class="inline-flex items-center gap-2 text-primary font-semibold hover:text-primaryHover transition-colors">
+                    ดูผลงานเพิ่มเติม หรือสอบถามได้ที่ LINE <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-primary font-semibold tracking-wide uppercase text-sm mb-2">Our Services</h2>
+                <h3 class="text-3xl md:text-4xl font-bold text-dark mb-4">บริการของเรา</h3>
+                <p class="text-gray-600">รับพิมพ์และผลิตสื่อสิ่งพิมพ์ทุกชนิด ครบจบในที่เดียว พร้อมทีมงานให้คำปรึกษา</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Service 1 -->
+                <div class="bg-white border border-gray-100 rounded-2xl p-6 shadow-sm hover:shadow-xl transition-shadow">
+                    <div class="w-16 h-16 bg-teal-50 rounded-2xl flex items-center justify-center text-primary text-3xl mb-6">
+                        <i class="fas fa-sign"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-dark mb-3">งานป้ายโฆษณา (Signage)</h4>
+                    <p class="text-gray-600 mb-4 text-sm leading-relaxed">
+                        ป้ายไวนิล, ป้ายอะคริลิค, ป้ายตัวอักษร LED, ตู้ไฟ, ป้ายโลหะ โดดเด่น ดึงดูดสายตา ทนทานต่อสภาพอากาศ
+                    </p>
+                    <a href="https://line.me/ti/p/~@niwat360" target="_blank" class="text-primary font-medium text-sm hover:underline flex items-center gap-1">
+                        สอบถามราคา <i class="fas fa-comment-dots"></i>
+                    </a>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="bg-white border border-gray-100 rounded-2xl p-6 shadow-sm hover:shadow-xl transition-shadow">
+                    <div class="w-16 h-16 bg-teal-50 rounded-2xl flex items-center justify-center text-primary text-3xl mb-6">
+                        <i class="fas fa-sticky-note"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-dark mb-3">สติ๊กเกอร์ (Stickers)</h4>
+                    <p class="text-gray-600 mb-4 text-sm leading-relaxed">
+                        สติ๊กเกอร์ไดคัทตามรูปทรง, สติ๊กเกอร์ PVC, สติ๊กเกอร์กันน้ำ, สติ๊กเกอร์ใส, สติ๊กเกอร์ติดกระจกหรือติดรถ
+                    </p>
+                    <a href="https://line.me/ti/p/~@niwat360" target="_blank" class="text-primary font-medium text-sm hover:underline flex items-center gap-1">
+                        สอบถามราคา <i class="fas fa-comment-dots"></i>
+                    </a>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="bg-white border border-gray-100 rounded-2xl p-6 shadow-sm hover:shadow-xl transition-shadow">
+                    <div class="w-16 h-16 bg-teal-50 rounded-2xl flex items-center justify-center text-primary text-3xl mb-6">
+                        <i class="fas fa-tags"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-dark mb-3">ฉลากสินค้า (Product Labels)</h4>
+                    <p class="text-gray-600 mb-4 text-sm leading-relaxed">
+                        ฉลากขนม, เครื่องดื่ม, เครื่องสำอาง <strong>พิเศษ! ฉลากแปะกล่องทุเรียนส่งออก</strong> คมชัด สีไม่ลอก ติดแน่น
+                    </p>
+                    <a href="https://line.me/ti/p/~@niwat360" target="_blank" class="text-primary font-medium text-sm hover:underline flex items-center gap-1">
+                        สอบถามราคา <i class="fas fa-comment-dots"></i>
+                    </a>
+                </div>
+
+                <!-- Service 4 -->
+                <div class="bg-white border border-gray-100 rounded-2xl p-6 shadow-sm hover:shadow-xl transition-shadow">
+                    <div class="w-16 h-16 bg-teal-50 rounded-2xl flex items-center justify-center text-primary text-3xl mb-6">
+                        <i class="fas fa-book-open"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-dark mb-3">เมนูอาหาร (Menus)</h4>
+                    <p class="text-gray-600 mb-4 text-sm leading-relaxed">
+                        พิมพ์เมนูอาหารหลากหลายรูปแบบ กระดาษอาร์ตมันเคลือบ, เคลือบแข็งกันน้ำ, หรือพิมพ์ลงบนแผ่น PVC แข็งแรงทนทาน
+                    </p>
+                    <a href="https://line.me/ti/p/~@niwat360" target="_blank" class="text-primary font-medium text-sm hover:underline flex items-center gap-1">
+                        สอบถามราคา <i class="fas fa-comment-dots"></i>
+                    </a>
+                </div>
+
+                <!-- Service 5 -->
+                <div class="bg-white border border-gray-100 rounded-2xl p-6 shadow-sm hover:shadow-xl transition-shadow">
+                    <div class="w-16 h-16 bg-teal-50 rounded-2xl flex items-center justify-center text-primary text-3xl mb-6">
+                        <i class="fas fa-print"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-dark mb-3">พิมพ์เอกสาร & เข้าเล่ม</h4>
+                    <p class="text-gray-600 mb-4 text-sm leading-relaxed">
+                        บริการถ่ายเอกสาร พริ้นท์สี-ขาวดำ เข้าเล่มกระดูกงู สันกาว เคลือบบัตร เหมาะสำหรับนักศึกษาและออฟฟิศ
+                    </p>
+                    <a href="https://line.me/ti/p/~@niwat360" target="_blank" class="text-primary font-medium text-sm hover:underline flex items-center gap-1">
+                        สอบถามราคา <i class="fas fa-comment-dots"></i>
+                    </a>
+                </div>
+
+                <!-- Service 6 -->
+                <div class="bg-white border border-gray-100 rounded-2xl p-6 shadow-sm hover:shadow-xl transition-shadow">
+                    <div class="w-16 h-16 bg-teal-50 rounded-2xl flex items-center justify-center text-primary text-3xl mb-6">
+                        <i class="fas fa-id-card"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-dark mb-3">นามบัตร & สื่อสิ่งพิมพ์อื่นๆ</h4>
+                    <p class="text-gray-600 mb-4 text-sm leading-relaxed">
+                        นามบัตร, โบรชัวร์, แผ่นพับ, คูปองสะสมแต้ม, บัตรเชิญ สร้างความประทับใจแรกด้วยงานพิมพ์คุณภาพ
+                    </p>
+                    <a href="https://line.me/ti/p/~@niwat360" target="_blank" class="text-primary font-medium text-sm hover:underline flex items-center gap-1">
+                        สอบถามราคา <i class="fas fa-comment-dots"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ✨ AI Tools Section -->
+    <section id="ai-tools" class="py-20 bg-gradient-to-b from-teal-50 to-white border-t border-teal-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-primary font-semibold tracking-wide uppercase text-sm mb-2">Powered by Gemini API</h2>
+                <h3 class="text-3xl md:text-4xl font-bold text-dark mb-4">✨ ผู้ช่วย AI อัจฉริยะ</h3>
+                <p class="text-gray-600">ตัวช่วยคิดคำโฆษณาและแนะนำวัสดุพิมพ์ที่เหมาะสมกับงานของคุณ เพื่อให้งานพิมพ์ออกมาสวยงามตรงโจทย์ที่สุด</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Tool 1: Tagline Generator -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-teal-100 hover:shadow-md transition-shadow">
+                    <div class="w-12 h-12 bg-purple-100 rounded-xl flex items-center justify-center text-purple-600 text-2xl mb-6">
+                        <i class="fas fa-magic"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-dark mb-2">คิดคำโฆษณาบนฉลาก</h4>
+                    <p class="text-sm text-gray-500 mb-6">บอกจุดเด่นของสินค้าคุณ แล้วให้ AI ช่วยคิดสโลแกนโดนๆ สำหรับนำไปพิมพ์ลงบนฉลากสินค้าหรือป้ายหน้าร้าน</p>
+                    
+                    <div class="space-y-4">
+                        <input type="text" id="ai-product-input" placeholder="เช่น น้ำส้มคั้นสด 100% ไม่ผสมน้ำตาล..." class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-colors">
+                        <button id="btn-generate-tagline" class="w-full bg-primary text-white py-3 rounded-lg font-semibold hover:bg-primaryHover transition-colors flex justify-center items-center gap-2">
+                            <i class="fas fa-sparkles"></i> <span>สร้างคำโฆษณา</span>
+                        </button>
+                        <div id="ai-tagline-result" class="p-4 bg-gray-50 border border-gray-100 rounded-lg text-sm text-gray-700 hidden whitespace-pre-line leading-relaxed"></div>
+                    </div>
+                </div>
+
+                <!-- Tool 2: Material Recommender -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-teal-100 hover:shadow-md transition-shadow">
+                    <div class="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center text-blue-600 text-2xl mb-6">
+                        <i class="fas fa-search-plus"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-dark mb-2">ค้นหาวัสดุที่เหมาะสม</h4>
+                    <p class="text-sm text-gray-500 mb-6">ไม่แน่ใจว่าต้องใช้วัสดุพิมพ์แบบไหน? บอกลักษณะการใช้งานของคุณมา เราจะให้ AI แนะนำวัสดุที่ตรงโจทย์และประหยัดที่สุด</p>
+                    
+                    <div class="space-y-4">
+                        <input type="text" id="ai-material-input" placeholder="เช่น สติ๊กเกอร์ติดแก้วกาแฟแช่เย็น หรือ ป้ายตากแดด..." class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-colors">
+                        <button id="btn-suggest-material" class="w-full bg-primary text-white py-3 rounded-lg font-semibold hover:bg-primaryHover transition-colors flex justify-center items-center gap-2">
+                            <i class="fas fa-lightbulb"></i> <span>ขอคำแนะนำวัสดุ</span>
+                        </button>
+                        <div id="ai-material-result" class="p-4 bg-gray-50 border border-gray-100 rounded-lg text-sm text-gray-700 hidden whitespace-pre-line leading-relaxed"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How to Order Section -->
+    <section id="how-to-order" class="py-20 bg-dark text-white relative overflow-hidden">
+        <!-- Abstract BG Elements -->
+        <div class="absolute top-0 right-0 -mr-20 -mt-20 w-64 h-64 rounded-full bg-primary opacity-20 blur-3xl"></div>
+        <div class="absolute bottom-0 left-0 -ml-20 -mb-20 w-80 h-80 rounded-full bg-primary opacity-20 blur-3xl"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-primary font-semibold tracking-wide uppercase text-sm mb-2">How it works</h2>
+                <h3 class="text-3xl md:text-4xl font-bold mb-4 text-white">ขั้นตอนการสั่งซื้อ ง่ายๆ แค่ 6 ขั้นตอน</h3>
+                <p class="text-gray-400">
+                    <span class="text-yellow-400 font-semibold"><i class="fas fa-star"></i> มีแบบมาแล้ว ได้งานไวขึ้น!</span>
+                    งานด่วนสามารถรับได้ภายในวันเดียว
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Step 1 -->
+                <div class="bg-white/10 backdrop-blur-sm border border-white/10 p-6 rounded-2xl relative">
+                    <div class="absolute -top-5 -left-5 w-12 h-12 bg-primary rounded-full flex items-center justify-center font-bold text-xl border-4 border-dark">1</div>
+                    <div class="text-primary text-3xl mb-4"><i class="fab fa-line"></i></div>
+                    <h4 class="text-xl font-bold mb-2">ติดต่อสอบถาม</h4>
+                    <p class="text-gray-400 text-sm">ทัก LINE @niwat360 หรือเข้ามาที่หน้าร้าน เพื่อปรึกษาและแจ้งความต้องการ</p>
+                </div>
+                <!-- Step 2 -->
+                <div class="bg-white/10 backdrop-blur-sm border border-white/10 p-6 rounded-2xl relative">
+                    <div class="absolute -top-5 -left-5 w-12 h-12 bg-primary rounded-full flex items-center justify-center font-bold text-xl border-4 border-dark">2</div>
+                    <div class="text-primary text-3xl mb-4"><i class="fas fa-file-upload"></i></div>
+                    <h4 class="text-xl font-bold mb-2">ส่งรายละเอียด/อัปโหลดไฟล์</h4>
+                    <p class="text-gray-400 text-sm">ส่งไฟล์งานที่มี หรือให้ทางเราออกแบบให้ฟรี (ส่งสเปค ขนาด และจำนวน)</p>
+                </div>
+                <!-- Step 3 -->
+                <div class="bg-white/10 backdrop-blur-sm border border-white/10 p-6 rounded-2xl relative">
+                    <div class="absolute -top-5 -left-5 w-12 h-12 bg-primary rounded-full flex items-center justify-center font-bold text-xl border-4 border-dark">3</div>
+                    <div class="text-primary text-3xl mb-4"><i class="fas fa-file-invoice-dollar"></i></div>
+                    <h4 class="text-xl font-bold mb-2">รับใบเสนอราคา</h4>
+                    <p class="text-gray-400 text-sm">แอดมินประเมินราคาและแจ้งกลับอย่างรวดเร็ว (ราคาขึ้นอยู่กับวัสดุและจำนวน)</p>
+                </div>
+                <!-- Step 4 -->
+                <div class="bg-white/10 backdrop-blur-sm border border-white/10 p-6 rounded-2xl relative">
+                    <div class="absolute -top-5 -left-5 w-12 h-12 bg-primary rounded-full flex items-center justify-center font-bold text-xl border-4 border-dark">4</div>
+                    <div class="text-primary text-3xl mb-4"><i class="fas fa-money-check-alt"></i></div>
+                    <h4 class="text-xl font-bold mb-2">ยืนยันแบบ & ชำระเงิน</h4>
+                    <p class="text-gray-400 text-sm">ตรวจสอบแบบให้ถูกต้องก่อนผลิต และโอนเงินชำระค่าบริการ</p>
+                </div>
+                <!-- Step 5 -->
+                <div class="bg-white/10 backdrop-blur-sm border border-white/10 p-6 rounded-2xl relative border-primary shadow-[0_0_15px_rgba(10,169,167,0.3)]">
+                    <div class="absolute -top-5 -left-5 w-12 h-12 bg-primary rounded-full flex items-center justify-center font-bold text-xl border-4 border-dark">5</div>
+                    <div class="text-primary text-3xl mb-4"><i class="fas fa-cogs"></i></div>
+                    <h4 class="text-xl font-bold mb-2 text-white">ผลิตชิ้นงาน</h4>
+                    <p class="text-gray-400 text-sm">เริ่มกระบวนการผลิตด้วยเครื่องจักรทันสมัย <span class="text-primary font-semibold">มีบริการงานด่วน รอรับได้เลย</span></p>
+                </div>
+                <!-- Step 6 -->
+                <div class="bg-white/10 backdrop-blur-sm border border-white/10 p-6 rounded-2xl relative">
+                    <div class="absolute -top-5 -left-5 w-12 h-12 bg-primary rounded-full flex items-center justify-center font-bold text-xl border-4 border-dark">6</div>
+                    <div class="text-primary text-3xl mb-4"><i class="fas fa-truck"></i></div>
+                    <h4 class="text-xl font-bold mb-2">รับสินค้า/จัดส่ง</h4>
+                    <p class="text-gray-400 text-sm">เข้ามารับงานที่หน้าร้านได้ด้วยตัวเอง หรือให้ทางเราจัดส่งถึงหน้าบ้านท่าน</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Upload & Form Section -->
+    <section id="upload-quote" class="py-20 bg-lightGrey">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-white rounded-2xl shadow-xl overflow-hidden">
+                <div class="grid grid-cols-1 md:grid-cols-5">
+                    <div class="md:col-span-2 bg-primary p-10 text-white flex flex-col justify-center">
+                        <h3 class="text-2xl font-bold mb-4">อัปโหลดไฟล์งาน<br/>เพื่อขอราคา</h3>
+                        <p class="text-teal-100 text-sm mb-8">
+                            ส่งไฟล์งานที่คุณมี (AI, PSD, PDF, JPG) แจ้งรายละเอียดขนาดและจำนวน แอดมินจะรีบประเมินราคาและติดต่อกลับให้เร็วที่สุด
+                        </p>
+                        <div class="space-y-4 text-sm">
+                            <div class="flex items-center gap-3">
+                                <i class="fas fa-check-circle text-teal-200"></i>
+                                <span>ไฟล์ชัด งานสวย</span>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <i class="fas fa-check-circle text-teal-200"></i>
+                                <span>ประเมินราคาฟรี ไม่มีค่าใช้จ่าย</span>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <i class="fas fa-check-circle text-teal-200"></i>
+                                <span>ข้อมูลของคุณเป็นความลับ</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="md:col-span-3 p-10 relative">
+                        <!-- Success Message Overlay -->
+                        <div id="form-success-msg" class="absolute inset-0 bg-white/95 z-10 flex flex-col items-center justify-center hidden rounded-r-2xl">
+                            <div class="w-16 h-16 bg-green-100 text-green-500 rounded-full flex items-center justify-center text-3xl mb-4">
+                                <i class="fas fa-check"></i>
+                            </div>
+                            <h4 class="text-xl font-bold text-dark mb-2">ส่งข้อมูลสำเร็จ!</h4>
+                            <p class="text-gray-500 text-center px-6">แอดมินได้รับข้อมูลของคุณแล้ว<br>จะรีบประเมินราคาและติดต่อกลับโดยเร็วที่สุดครับ</p>
+                            <button onclick="document.getElementById('form-success-msg').classList.add('hidden'); document.getElementById('quote-form').reset();" class="mt-6 px-6 py-2 bg-gray-100 text-gray-700 rounded-lg hover:bg-gray-200 font-medium transition-colors">ปิดหน้าต่าง</button>
+                        </div>
+
+                        <form id="quote-form" onsubmit="event.preventDefault(); document.getElementById('form-success-msg').classList.remove('hidden');">
+                            <div class="grid grid-cols-1 gap-6">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">ชื่อ-นามสกุล / ชื่อบริษัท <span class="text-red-500">*</span></label>
+                                    <input type="text" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-colors">
+                                </div>
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-1">เบอร์โทรศัพท์ <span class="text-red-500">*</span></label>
+                                        <input type="tel" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-colors">
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-1">ไอดี LINE</label>
+                                        <input type="text" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-colors">
+                                    </div>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">รายละเอียดงาน (ชนิดงาน, วัสดุ, ขนาด, จำนวน) <span class="text-red-500">*</span></label>
+                                    <textarea rows="4" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-colors" placeholder="เช่น สติ๊กเกอร์กันน้ำ ติดขวดน้ำส้ม ขนาด 5x5 ซม. จำนวน 500 ดวง..."></textarea>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">อัปโหลดไฟล์ (ถ้ามี)</label>
+                                    <input type="file" class="w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-semibold file:bg-primary file:text-white hover:file:bg-primaryHover">
+                                    <p class="text-xs text-gray-400 mt-1">รองรับไฟล์: .ai, .psd, .pdf, .jpg, .png (ขนาดไม่เกิน 20MB)</p>
+                                </div>
+                                <button type="submit" class="w-full bg-primary text-white font-bold py-3 rounded-lg hover:bg-primaryHover transition-colors mt-2">
+                                    ส่งข้อมูลขอราคา
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-primary font-semibold tracking-wide uppercase text-sm mb-2">Contact Us</h2>
+                <h3 class="text-3xl md:text-4xl font-bold text-dark mb-4">ติดต่อเรา</h3>
+                <p class="text-gray-600">สอบถามข้อมูลเพิ่มเติม สั่งงานพิมพ์ หรือเดินทางมาที่ร้านของเรา</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <!-- Contact Info -->
+                <div>
+                    <div class="bg-lightGrey p-8 rounded-2xl mb-8">
+                        <h4 class="text-xl font-bold text-dark mb-6 border-b border-gray-200 pb-4">ข้อมูลการติดต่อ</h4>
+                        
+                        <div class="space-y-6">
+                            <div class="flex items-start gap-4">
+                                <div class="w-10 h-10 bg-white rounded-full flex items-center justify-center text-primary flex-shrink-0 shadow-sm">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                </div>
+                                <div>
+                                    <h5 class="font-bold text-dark text-sm">ที่อยู่หน้าร้าน</h5>
+                                    <p class="text-gray-600 text-sm mt-1">1/5 ถนนประชาราษฎร์ ห้าแยกธีระ <br> อ.หลังสวน จ.ชุมพร 86110</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-4">
+                                <div class="w-10 h-10 bg-white rounded-full flex items-center justify-center text-primary flex-shrink-0 shadow-sm">
+                                    <i class="fas fa-phone-alt"></i>
+                                </div>
+                                <div>
+                                    <h5 class="font-bold text-dark text-sm">เบอร์โทรศัพท์</h5>
+                                    <p class="text-gray-600 text-sm mt-1">077-581264</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-4">
+                                <div class="w-10 h-10 bg-white rounded-full flex items-center justify-center text-[#00B900] flex-shrink-0 shadow-sm">
+                                    <i class="fab fa-line text-lg"></i>
+                                </div>
+                                <div>
+                                    <h5 class="font-bold text-dark text-sm">LINE Official</h5>
+                                    <p class="text-gray-600 text-sm mt-1">@niwat360</p>
+                                    <a href="https://line.me/ti/p/~@niwat360" target="_blank" class="inline-block mt-2 text-[#00B900] font-semibold text-sm hover:underline">เพิ่มเพื่อนคลิกเลย</a>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-4">
+                                <div class="w-10 h-10 bg-white rounded-full flex items-center justify-center text-[#1877F2] flex-shrink-0 shadow-sm">
+                                    <i class="fab fa-facebook-f"></i>
+                                </div>
+                                <div>
+                                    <h5 class="font-bold text-dark text-sm">Facebook Fanpage</h5>
+                                    <p class="text-gray-600 text-sm mt-1">บริษัท นิวัฒน์360 printing</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-lightGrey p-8 rounded-2xl">
+                        <h4 class="text-xl font-bold text-dark mb-4 border-b border-gray-200 pb-4">เวลาเปิดทำการ</h4>
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="text-gray-600 font-medium">จันทร์ - ศุกร์</span>
+                            <span class="text-primary font-bold">07:00 - 18:00 น.</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-600 font-medium">เสาร์ - อาทิตย์</span>
+                            <span class="text-primary font-bold">08:00 - 17:00 น.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Google Map -->
+                <div class="bg-gray-200 rounded-2xl overflow-hidden h-[400px] lg:h-auto min-h-[400px] shadow-inner relative">
+                    <!-- Placeholder for Map: In production, replace src with actual Google Maps Embed URL for "ห้าแยกธีระ หลังสวน" -->
+                    <iframe 
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15655.882424072616!2d99.0682283!3d9.945532!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x30560a67114251eb%3A0x40223bc2c381a10!2sLang%20Suan%2C%20Lang%20Suan%20District%2C%20Chumphon!5e0!3m2!1sen!2sth!4v1700000000000!5m2!1sen!2sth" 
+                        class="absolute inset-0 w-full h-full border-0" 
+                        allowfullscreen="" 
+                        loading="lazy" 
+                        referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                </div>
+            </div>
+            
+            <!-- Large LINE CTA -->
+            <div class="mt-16 text-center">
+                <a href="https://line.me/ti/p/~@niwat360" target="_blank" class="inline-flex flex-col items-center justify-center p-6 bg-green-50 border-2 border-green-500 rounded-2xl hover:bg-green-100 transition-colors group cursor-pointer w-full md:w-auto md:px-16">
+                    <div class="text-[#00B900] text-5xl mb-3 group-hover:scale-110 transition-transform"><i class="fab fa-line"></i></div>
+                    <h4 class="text-xl font-bold text-dark">เพิ่มเพื่อนใน LINE เพื่อสั่งงาน</h4>
+                    <p class="text-gray-500 mt-1">ID: @niwat360 (มี @ ด้านหน้า)</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-gray-400 py-12 border-t border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
+                <div>
+                    <h2 class="text-white text-2xl font-bold mb-4">นิวัฒน์ <span class="text-primary">360</span></h2>
+                    <p class="text-sm leading-relaxed mb-4">
+                        บริษัท นิวัฒน์ 360 printing <br>
+                        ครบเครื่อง เรื่องงานพิมพ์ ป้าย สติ๊กเกอร์ ฉลากสินค้า จบในที่เดียว งานด่วนเริ่มเช้า รับเย็นได้เลย
+                    </p>
+                </div>
+                <div>
+                    <h3 class="text-white text-lg font-bold mb-4">ลิงก์ลัด</h3>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#home" class="hover:text-primary transition-colors">หน้าแรก</a></li>
+                        <li><a href="#portfolio" class="hover:text-primary transition-colors">ผลงานของเรา</a></li>
+                        <li><a href="#services" class="hover:text-primary transition-colors">บริการ</a></li>
+                        <li><a href="#how-to-order" class="hover:text-primary transition-colors">วิธีสั่งซื้อ</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-white text-lg font-bold mb-4">เวลาทำการ</h3>
+                    <p class="text-sm mb-1">จันทร์ - ศุกร์ : 07:00 - 18:00</p>
+                    <p class="text-sm">เสาร์ - อาทิตย์ : 08:00 - 17:00</p>
+                </div>
+            </div>
+            <div class="text-center text-sm border-t border-gray-800 pt-8">
+                <p>&copy; 2026 บริษัท นิวัฒน์ 360 printing. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Sticky LINE Button (FAB) -->
+    <a href="https://line.me/ti/p/~@niwat360" target="_blank" class="fixed bottom-6 right-6 z-50 bg-[#00B900] text-white w-14 h-14 rounded-full flex items-center justify-center text-3xl shadow-lg shadow-green-300 hover:bg-[#009900] hover:scale-110 transition-all duration-300 group">
+        <i class="fab fa-line"></i>
+        <!-- Tooltip -->
+        <span class="absolute right-16 bg-dark text-white text-xs px-3 py-1.5 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none">
+            สั่งงานด่วนคลิก!
+        </span>
+    </a>
+
+    <!-- Scripts -->
+    <script>
+        // Mobile Menu Toggle
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu on click link
+        const mobileLinks = menu.querySelectorAll('a');
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                menu.classList.add('hidden');
+            });
+        });
+
+        // Navbar Shadow on Scroll
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 20) {
+                navbar.classList.add('shadow-md');
+                navbar.classList.remove('shadow-sm');
+            } else {
+                navbar.classList.remove('shadow-md');
+                navbar.classList.add('shadow-sm');
+            }
+        });
+
+        // Portfolio Filtering
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const portfolioItems = document.querySelectorAll('.portfolio-item');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Remove active class from all
+                filterBtns.forEach(b => {
+                    b.classList.remove('bg-primary', 'text-white');
+                    b.classList.add('bg-white', 'text-gray-600');
+                });
+                // Add active class to clicked
+                btn.classList.remove('bg-white', 'text-gray-600');
+                btn.classList.add('bg-primary', 'text-white');
+
+                const filterValue = btn.getAttribute('data-filter');
+
+                portfolioItems.forEach(item => {
+                    if (filterValue === 'all') {
+                        item.classList.remove('hide');
+                        setTimeout(() => item.style.opacity = '1', 50);
+                    } else {
+                        if (item.getAttribute('data-category') === filterValue) {
+                            item.classList.remove('hide');
+                            setTimeout(() => item.style.opacity = '1', 50);
+                        } else {
+                            item.style.opacity = '0';
+                            setTimeout(() => item.classList.add('hide'), 300);
+                        }
+                    }
+                });
+            });
+        });
+
+        // --- Gemini API Integration ---
+        const apiKey = ""; // API Key ถูกจัดการโดย Environment รันไทม์
+
+        // ฟังก์ชันช่วยสำหรับการทำ Exponential Backoff
+        async function fetchWithRetry(url, options, maxRetries = 5) {
+            const delays = [1000, 2000, 4000, 8000, 16000];
+            for (let i = 0; i < maxRetries; i++) {
+                try {
+                    const response = await fetch(url, options);
+                    if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
+                    return await response.json();
+                } catch (error) {
+                    if (i === maxRetries - 1) throw error;
+                    await new Promise(res => setTimeout(res, delays[i]));
+                }
+            }
+        }
+
+        // ฟังก์ชันหลักสำหรับเรียกใช้ Gemini 
+        async function callGemini(promptText) {
+            if (!apiKey) return "⚠️ ข้อผิดพลาด: ไม่พบ API Key (ทำงานในสภาพแวดล้อมที่ไม่ได้กำหนด Key)";
+            
+            const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
+            const payload = {
+                contents: [{ parts: [{ text: promptText }] }]
+            };
+            
+            try {
+                const result = await fetchWithRetry(url, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                return result.candidates?.[0]?.content?.parts?.[0]?.text || "ไม่สามารถสร้างข้อความได้ในขณะนี้";
+            } catch (error) {
+                return "⚠️ เกิดข้อผิดพลาดในการเชื่อมต่อกับ AI กรุณาลองใหม่อีกครั้ง";
+            }
+        }
+
+        // Event Listener สำหรับ Tool 1: คิดคำโฆษณา (Tagline Generator)
+        document.getElementById('btn-generate-tagline').addEventListener('click', async () => {
+            const inputEl = document.getElementById('ai-product-input');
+            const resultEl = document.getElementById('ai-tagline-result');
+            const btnEl = document.getElementById('btn-generate-tagline');
+            const product = inputEl.value.trim();
+
+            if (!product) {
+                resultEl.innerHTML = "กรุณาระบุจุดเด่นหรือชื่อสินค้าก่อนครับ เช่น 'ทุเรียนทอดกรอบ สูตรน้ำตาลน้อย'";
+                resultEl.classList.remove('hidden');
+                return;
+            }
+
+            // แสดงสถานะ Loading
+            const originalBtnText = btnEl.innerHTML;
+            btnEl.innerHTML = `<i class="fas fa-spinner fa-spin"></i> <span>กำลังใช้ AI คิดคำโฆษณา...</span>`;
+            btnEl.disabled = true;
+            resultEl.classList.add('hidden');
+
+            const prompt = `คุณคือ Copywriter มืออาชีพของโรงพิมพ์ ลูกค้ากำลังจะสั่งทำฉลากสินค้าสำหรับ: "${product}"
+            กรุณาช่วยคิดสโลแกนหรือคำโฆษณาสั้นๆ กระชับ โดนใจ (ความยาวไม่เกิน 10 คำต่อ 1 ประโยค) จำนวน 3 รูปแบบ เพื่อให้ลูกค้านำไปพิมพ์ลงบนฉลาก
+            แสดงผลเป็นรายการ Bullet point (ใช้ Emoji ที่เกี่ยวข้องได้ 1 ตัวต่อประโยค) ไม่ต้องมีคำเกริ่นนำหรือคำลงท้ายใดๆ`;
+
+            const response = await callGemini(prompt);
+            
+            resultEl.innerHTML = response;
+            resultEl.classList.remove('hidden');
+            btnEl.innerHTML = originalBtnText;
+            btnEl.disabled = false;
+        });
+
+        // Event Listener สำหรับ Tool 2: แนะนำวัสดุพิมพ์ (Material Recommender)
+        document.getElementById('btn-suggest-material').addEventListener('click', async () => {
+            const inputEl = document.getElementById('ai-material-input');
+            const resultEl = document.getElementById('ai-material-result');
+            const btnEl = document.getElementById('btn-suggest-material');
+            const usage = inputEl.value.trim();
+
+            if (!usage) {
+                resultEl.innerHTML = "กรุณาระบุลักษณะการใช้งานที่ต้องการก่อนครับ เช่น 'อยากทำป้ายตั้งตากแดดตากฝนหน้าร้าน'";
+                resultEl.classList.remove('hidden');
+                return;
+            }
+
+            // แสดงสถานะ Loading
+            const originalBtnText = btnEl.innerHTML;
+            btnEl.innerHTML = `<i class="fas fa-spinner fa-spin"></i> <span>AI กำลังวิเคราะห์วัสดุ...</span>`;
+            btnEl.disabled = true;
+            resultEl.classList.add('hidden');
+
+            const prompt = `คุณคือช่างพิมพ์ผู้เชี่ยวชาญด้านสื่อสิ่งพิมพ์ (เช่น สติ๊กเกอร์, ไวนิล, อะคริลิค, พลาสวูด, ตู้ไฟ ฯลฯ) ลูกค้าต้องการสั่งงานพิมพ์ไปใช้งานในลักษณะนี้: "${usage}"
+            กรุณาแนะนำวัสดุที่เหมาะสมที่สุด 1-2 ชนิดสำหรับงานนี้ พร้อมอธิบายเหตุผลสั้นๆ ว่าทำไมถึงเหมาะสม
+            ใช้ภาษาที่เข้าใจง่าย สุภาพ เหมือนให้คำปรึกษาลูกค้า (ความยาวรวมไม่เกิน 4 บรรทัด) ไม่ต้องเกริ่นยาว`;
+
+            const response = await callGemini(prompt);
+            
+            resultEl.innerHTML = response;
+            resultEl.classList.remove('hidden');
+            btnEl.innerHTML = originalBtnText;
+            btnEl.disabled = false;
+        });
+    </script>
+</body>
+</html>
+
+
+```
